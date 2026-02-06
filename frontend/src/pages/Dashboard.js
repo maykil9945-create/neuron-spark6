@@ -50,15 +50,21 @@ export default function Dashboard() {
   const loadPrograms = async () => {
     try {
       const res = await axios.get(`${API}/programs/${profileId}`);
-      setPrograms(res.data);
-      if (res.data.length > 0) {
-        setSelectedProgram(res.data[0]);
-      }
+      const fetchedPrograms = res.data;
       
-      // Update localStorage after successful fetch
-      savePrograms(res.data);
+      // Guard: Only update state/localStorage if backend returns non-empty data
+      // This prevents overwriting existing localStorage data with empty responses
+      if (Array.isArray(fetchedPrograms) && fetchedPrograms.length > 0) {
+        setPrograms(fetchedPrograms);
+        setSelectedProgram(fetchedPrograms[0]);
+        
+        // Update localStorage after successful fetch with actual data
+        savePrograms(fetchedPrograms);
+      }
+      // If backend returns empty, keep the existing localStorage state (already hydrated on mount)
     } catch (error) {
       console.error("Error loading programs:", error);
+      // On error, keep the localStorage data that was hydrated on mount
     } finally {
       setLoading(false);
     }
