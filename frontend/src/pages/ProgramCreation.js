@@ -107,6 +107,9 @@ export default function ProgramCreation() {
       saveProfile(profileId, formData.name);
       savePrograms([programRes.data]);
       
+      // Clear the draft after successful program creation
+      clearProgramDraft();
+      
       // Navigate to dashboard
       navigate("/dashboard");
     } catch (error) {
