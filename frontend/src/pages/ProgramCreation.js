@@ -21,6 +21,40 @@ export default function ProgramCreation() {
     study_days: 5
   });
   const [loading, setLoading] = useState(false);
+  const autosaveTimerRef = useRef(null);
+
+  // Load draft on mount
+  useEffect(() => {
+    const draft = getProgramDraft();
+    if (draft) {
+      setFormData(draft.formData || formData);
+      setStep(draft.step || 1);
+    }
+  }, []);
+
+  // Autosave draft on formData or step changes (debounced)
+  useEffect(() => {
+    // Clear existing timer
+    if (autosaveTimerRef.current) {
+      clearTimeout(autosaveTimerRef.current);
+    }
+
+    // Set new timer for autosave (500ms debounce)
+    autosaveTimerRef.current = setTimeout(() => {
+      saveProgramDraft({
+        formData,
+        step,
+        timestamp: new Date().toISOString()
+      });
+    }, 500);
+
+    // Cleanup timer on unmount
+    return () => {
+      if (autosaveTimerRef.current) {
+        clearTimeout(autosaveTimerRef.current);
+      }
+    };
+  }, [formData, step]);
 
   const handleNext = () => {
     // Validation
