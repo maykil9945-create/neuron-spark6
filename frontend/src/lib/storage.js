@@ -126,3 +126,39 @@ export const clearUserData = () => {
     localStorage.removeItem(key);
   }
 };
+
+/**
+ * Get program creation draft from localStorage
+ */
+export const getProgramDraft = () => {
+  const userData = getUserData();
+  return userData?.programDraft || null;
+};
+
+/**
+ * Save program creation draft to localStorage
+ */
+export const saveProgramDraft = (draftData) => {
+  return saveUserData({ programDraft: draftData });
+};
+
+/**
+ * Clear program creation draft from localStorage
+ */
+export const clearProgramDraft = () => {
+  const userData = getUserData();
+  if (userData && userData.programDraft) {
+    const { programDraft, ...rest } = userData;
+    const key = getUserDataKey();
+    if (key) {
+      try {
+        localStorage.setItem(key, JSON.stringify(rest));
+        return true;
+      } catch (error) {
+        console.error('Error clearing program draft:', error);
+        return false;
+      }
+    }
+  }
+  return false;
+};
