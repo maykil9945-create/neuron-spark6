@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import axios from "axios";
 import { API } from "@/App";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { saveProfile, savePrograms } from "@/lib/storage";
+import { saveProfile, savePrograms, getProgramDraft, saveProgramDraft, clearProgramDraft } from "@/lib/storage";
 
 export default function ProgramCreation() {
   const navigate = useNavigate();
