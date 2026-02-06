@@ -26,10 +26,11 @@ export default function ProgramCreation() {
   // Load draft on mount
   useEffect(() => {
     const draft = getProgramDraft();
-    if (draft) {
-      setFormData(draft.formData || formData);
+    if (draft && draft.formData) {
+      setFormData(draft.formData);
       setStep(draft.step || 1);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Autosave draft on formData or step changes (debounced)
